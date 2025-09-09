@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: 'default'                # Unique name for this provider
+    orgId: 1
+    folder: 'EC2-Instances'           # Folder name in Grafana UI
+    type: file
+    disableDeletion: false
+    editable: true
+    updateIntervalSeconds: 10       # How often Grafana scans for changes
+    options:
+      path: /var/lib/grafana/dashboards

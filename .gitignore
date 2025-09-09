@@ -1,0 +1,60 @@
+# Terraform files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+.terraform.lock.hcl
+.terraform/*
+
+# SSH Keys
+*.pem
+secrets/
+key.pem
+
+# Log files
+*.log
+
+# Local development
+.env
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Exclude CLI configuration files
+.terraformrc
+terraform.rc
+
+# Exclude sensitive data
+**/secrets/*
+**/credentials/*
+*.key
+*.crt
+*.p12
+
+# Node modules (if using any Node.js tools)
+node_modules/
+
+# Grafana generated files
+grafana.db
+
+# Prometheus data
+prometheus_data/

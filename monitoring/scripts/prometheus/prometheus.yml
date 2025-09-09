@@ -1,0 +1,53 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  # Monitor Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+  
+  # Monitor your server
+  - job_name: 'node'
+    static_configs:
+      - targets: ['localhost:9100']
+  
+  # AWS EC2 Service Discovery
+  - job_name: 'ec2-discovery'
+    ec2_sd_configs:
+      - region: ap-south-1  # Change to your actual region
+        port: 9100
+        filters:
+          - name: tag:monitoring
+            values: ['enabled']
+          - name: instance-state-name
+            values: ['running']
+    
+    relabel_configs:
+      # Use private IP for scraping - FIXED the __address__ syntax
+      - source_labels: [__meta_ec2_private_ip]
+        target_label: __address__
+        replacement: '${1}:9100'
+      
+      # Add instance ID as label
+      - source_labels: [__meta_ec2_instance_id]
+        target_label: instance_id
+      
+      # Add instance type as label
+      - source_labels: [__meta_ec2_instance_type]
+        target_label: instance_type
+      
+      # Add availability zone
+      - source_labels: [__meta_ec2_availability_zone]
+        target_label: availability_zone
+      
+      # Add custom tags as labels
+      - source_labels: [__meta_ec2_tag_environment]
+        target_label: environment
+      
+      - source_labels: [__meta_ec2_tag_team]
+        target_label: team
+      
+      # Use Name tag as instance label
+      - source_labels: [__meta_ec2_tag_Name]
+        target_label: instance
